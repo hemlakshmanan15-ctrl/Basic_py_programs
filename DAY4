@@ -152,6 +152,19 @@ else:
       total=total+math.factorial(rem)
       t=t//10
   print(total)
+11.Given an integer N, write a Python program to reverse its digits using a loop. 
+The program should handle both positive and negative integers.
 
+n=int(input())
+sign=1
+if n<0:
+  sign=-1
+n=abs(n)
+rev=0
+while n>0:
+  d=n%10
+  rev=rev*10+d
+  n=n//10
+print(rev*sign)
 
     
