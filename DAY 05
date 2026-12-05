@@ -1,3 +1,4 @@
+
 1.Given two integers L and R, print every Strong number in the inclusive range from L to R, in increasing order.
 import math
 a,b=map(int,input().split())
