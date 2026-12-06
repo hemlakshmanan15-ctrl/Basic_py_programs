@@ -1,0 +1,146 @@
+1.Digital Payment Transaction Code Validator.
+
+      n=int(input())
+      p=str(n)
+      count=0
+      if len(p)==6:
+          if int(p[0])!=int(p[5]):
+              s=0
+              for i in range(0,len(p)):
+                 s=s+int(p[i])
+              if s%3==0:
+                  for i in range(0,len(p)):
+                      if int(p[i])%2==0:
+                          count+=1
+      if count>=2:
+          print("valid Transaction ID")    
+      else:
+          print("Invalid Transaction ID")
+        
+2.ATM PIN Security Analyzer.
+
+      n=int(input())
+      p=str(n)
+      k=False
+      j=False
+      if len(p)==4:
+          if len(set(p))!=1:
+                  if int(p[0])+int(p[1])!=int(p[2])+int(p[3]):
+                      for i in range(0,len(p)):
+                          if int(p[i])%2==0:
+                              k=True
+                      for i in range(0,len(p)):
+                          if int(p[i])%2!=0:
+                              j=True
+      if k==True and j==True:
+          print("Secure PIN ")
+      else:
+          print("Weak PIN ")
+
+3.Menu and Command Simulations.
+
+      tot=0
+      count=0
+      while True:
+          c=int(input())
+      
+          match c:
+              case 1:
+                  tot+=120
+                  count+=1
+              case 2:
+                  tot+=250
+                  count+=1
+              case 3:
+                  tot+=100
+                  count+=1
+              case 4:
+                  tot+=80
+                  count+=1
+              case 5:
+                  break
+              case _:
+                  continue
+      
+      dis=0
+      
+      if tot>500:
+          dis=tot*0.10
+      
+      bill=tot-dis
+      
+      print("Total Items:",count)
+      print("Total Bill:",tot)
+      print("Discount:",int(dis))
+      print("Final Bill:",int(bill))
+
+4.Number Analysis in a Range.
+
+      a,b=map(int,input().split())
+      print("number:")
+      p=False
+      g=[]
+      for i in range(a,b+1):
+          if i%3==0 and i%5==0:
+              p=True
+              g.append(i)
+      if p==False:
+          print("no value")
+      else:
+          for i in range(0,len(g)):
+              print(g[i],end=" ")
+      count3=0
+      for i in range(a,b+1):
+          if i%3==0 and i%5!=0:
+              count3+=1
+      print("divisible by 3:",count3)
+      count5=0
+      for i in range(a,b+1):
+          if i%5==0 and i%3!=0:
+              count5+=1
+      print("divisible by 5:",count5)
+      print("sum of both values divisible by 3 and 5:",sum(g))
+
+5.Password Strength Checker.
+
+      p = input()
+      if (len(p)>=8 and any(i.isupper() for i in p) and any(i.islower() for i in p) and any(i.isdigit() for i in p) and
+      any(i in "@#$!" for i in p)):
+          print("Strong Password")
+      else:
+          print("Weak Password")
+
+6.Battery Charging Simulator.
+
+      n=int(input())
+      
+      a=list(map(str,input().split()))
+      
+      if len(a)==n:
+          bat=30
+          for i in range(len(a)):
+              if bat==100:
+                  break
+              if a[i]=='C':
+                  bat=min(100,bat+10)
+              elif a[i]=='U':
+                  bat=max(0,bat-15)
+              elif a[i]=='S':
+                  break
+          print("Final Battery:",bat,"%")
+      else:
+          print("Invalid Input")
+
+7.Lift Floor and Weight Validation System.
+
+
+        
+        
+
+
+              
+          
+              
+              
+      
+            
