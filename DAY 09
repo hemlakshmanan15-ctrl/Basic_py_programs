@@ -1,0 +1,98 @@
+1.Read a sentence and count its words without using split().
+A word is a maximal sequence of non-whitespace characters. Spaces and tabs separate words;
+punctuation attached to a word does not count as a separate word.Leading, trailing, or repeated whitespace does not affect the count.
+An empty or whitespace-only line contains zero words.
+
+    sen = input()
+    count = 0
+    ind = False
+    for ch in sen:
+      if ch != " " and ch != '\t':
+        if ind == False:
+          count = count + 1
+          ind = True
+      else:
+        ind = False
+    print(count)
+
+2.Write a program that reads a paragraph and a search word, then reports whether the word occurs in the paragraph and how many times it appears.
+A match is a whole word: it must not be part of a longer sequence of letters or digits. Matching is case-insensitive, and punctuation separates words.
+
+    s = input().lower()
+    w = input().lower()
+    a = list(s.split())
+    c = 0
+    h=False
+    for i in a:
+      if w==i:
+        h=True
+        c+=1
+    if h==True:
+      print("Found: Yes")
+      print("Occurrences:",c)
+    else:
+      print("Found: No")
+      print("Occurrences: 0")
+
+3.Given two strings, determine whether they are anagrams of each other.The strings contain only lowercase English letters.
+Two strings are anagrams if one can be rearranged to form the other, meaning each letter occurs the same number of times in both strings.
+
+    s=input()
+    s1=input()
+    if sorted(s)==sorted(s1):
+      print("YES")
+    else:
+      print("NO")
+
+4.Read a string and print each character exactly once, keeping only its first occurrence. The characters are case-sensitive.
+
+    string=input()
+    res=""
+    for ch in string:
+      if ch not in res:
+        res=res+ch
+    print(res)
+
+5.Given a non-negative integer, display only its last four digits. 
+Replace every preceding digit with *. If the number has four or fewer digits, display it unchanged.
+
+    s = input()
+    if len(s) > 4:
+      print("*" * (len(s) - 4) + s[-4:])
+    else:
+      print(s)
+
+6.Read a person's full name and print the first character of each word in uppercase, with the initials separated by dots.
+Do not print a dot at the end.
+
+    s = input()
+    words = s.split()
+    for i in words:
+      print(i[0].upper(), end="")
+      if i != words[-1]:
+        print(".", end="")
+
+7.Read a sentence and reverse the characters in each word while keeping the words in their original order.
+
+    sen=input()
+    list=sen.split()
+    for word in list:
+      print(word[::-1],end=" ")
+
+8.Read a string and print the first character, scanning from left to right, that appears more than once in the string. 
+If no character repeats, print No Repeating Character.
+Characters are case-sensitive. The input string contains no spaces.
+
+    s = input()
+    h=False
+    for i in range(len(s)-1):
+      for j in range(i+1,len(s)):
+        if s[i] == s[j]:
+          print(s[i])
+          h=True
+          break
+      if h:
+        break
+    if h==False:
+      print("No Repeating Character")
+
