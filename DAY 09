@@ -96,3 +96,28 @@ Characters are case-sensitive. The input string contains no spaces.
     if h==False:
       print("No Repeating Character")
 
+9.Read a string and a character, then print the string with every occurrence of that character removed.
+Do not use a built-in replace() operation.
+
+
+        n = input()
+        r= input()
+        for ch in n:
+          if ch == r:
+            continue
+          print(ch,end="")
+
+10.Given a string, compress each consecutive group of identical charactersby writing the character followed by the 
+number of times it appears consecutively.Include the count even when a character appears only once.
+
+        s = input()
+        r = ""
+        c = 1
+        for i in range(len(s)):
+          if i < len(s) - 1 and s[i] == s[i + 1]:
+            c = c + 1
+          else:
+            r = r + s[i] + str(c)
+            c = 1
+        print(r)
+
